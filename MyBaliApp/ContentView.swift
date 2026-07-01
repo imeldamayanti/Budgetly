@@ -6,24 +6,27 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
     var body: some View {
         TabView {
-            Screen1View()
+            HomeView()
                 .tabItem {
                     Label("Home",  systemImage: "house")
                 }
 
-            Screen2View()
+            FoodListView()
                 .tabItem {
                     Label("Foods", systemImage: "fork.knife")
                 }
         }
         .tint(.primaryGreen)
+        .preferredColorScheme(.light)
     }
 }
 
 #Preview {
     ContentView()
+        .modelContainer(for: [Food.self, MealPlan.self, PlannedFood.self], inMemory: true)
 }
